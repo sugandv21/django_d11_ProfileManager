@@ -1,0 +1,26 @@
+{% extends 'profiles/base.html' %}
+{% load static %}
+
+{% block title %}My Profile{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <h2 class="mb-4">My Profile</h2>
+
+    <div class="card mb-4 p-3 text-center">
+      <img src="{{ profile.avatar_url }}" 
+           alt="Avatar" 
+           class="img-thumbnail mb-3"
+           width="150" height="150">
+
+      <h4>{{ request.user.username }}</h4>
+      <p>{{ profile.bio|default:"No bio yet" }}</p>
+    </div>
+
+   <a href="{% url 'profile_edit' %}" class="btn btn-primary">Edit Profile</a>
+<a href="{% url 'delete_profile' %}" class="btn btn-danger">Delete Profile</a>
+
+  </div>
+</div>
+{% endblock %}
